@@ -47,7 +47,8 @@ jobs:
         run: |
           echo "TODO: implement prompt scanning against AEGISAI_GUARD_URL"
           echo "See the TODO comment at the top of this file for instructions."
-          # Placeholder — always passes until implemented
+          # Temporary placeholder — workflow passes until scan logic is implemented
+          # Future improvement: integrate scanning against AEGISAI_GUARD_URL
           exit 0
         env:
           AEGISAI_GUARD_URL: ${{ secrets.AEGISAI_GUARD_URL }}
