@@ -1,10 +1,6 @@
 import { Bell, Check, Trash2 } from 'lucide-react'
 
-/**
- * Notifications page — full list of in-app events.
- */
-
-interface Notification {
+interface AppNotification {
   id: number
   notification_type: string
   title: string
@@ -13,14 +9,14 @@ interface Notification {
   created_at: string
 }
 
-const DUMMY_NOTIFICATIONS: Notification[] = [
+const DUMMY_NOTIFICATIONS: AppNotification[] = [
   {
     id: 1,
     notification_type: 'system_classified',
     title: 'AI system classified',
     message: 'CV Screening AI was classified as High Risk under the EU AI Act.',
     is_read: false,
-    created_at: new Date().toISOString(),
+    created_at: '2026-05-11T10:30:00Z',
   },
   {
     id: 2,
@@ -28,7 +24,7 @@ const DUMMY_NOTIFICATIONS: Notification[] = [
     title: 'Document generated',
     message: 'Technical Documentation for CV Screening AI is ready to review.',
     is_read: true,
-    created_at: new Date().toISOString(),
+    created_at: '2026-05-11T09:15:00Z',
   },
   {
     id: 3,
@@ -36,7 +32,7 @@ const DUMMY_NOTIFICATIONS: Notification[] = [
     title: 'Compliance alert',
     message: 'Your compliance review deadline is approaching.',
     is_read: false,
-    created_at: new Date().toISOString(),
+    created_at: '2026-05-11T08:00:00Z',
   },
 ]
 
@@ -48,19 +44,22 @@ export default function Notifications() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Notifications</h1>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Notifications
+          </h1>
+
           <p className="text-gray-600">
             Your recent compliance and system events
           </p>
         </div>
 
-        <button className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg border border-gray-200">
+        <button className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-100">
           <Check className="w-4 h-4" />
           Mark all read
         </button>
       </div>
 
-      {/* Notification list */}
+      {/* Empty State */}
       {notifications.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border border-gray-200">
           <Bell className="w-16 h-16 mx-auto mb-4 text-gray-300" />
@@ -74,37 +73,42 @@ export default function Notifications() {
           </p>
         </div>
       ) : (
-        <div className="space-y-2">
-          {notifications.map((n) => (
+        <div className="space-y-3">
+          {notifications.map((notification) => (
             <div
-              key={n.id}
-              className={`bg-white rounded-xl border p-4 flex items-start gap-4 ${
-                n.is_read
-                  ? 'border-gray-200'
-                  : 'border-primary-200 bg-primary-50'
+              key={notification.id}
+              className={`flex items-start gap-4 p-4 rounded-xl border ${
+                notification.is_read
+                  ? 'bg-white border-gray-200'
+                  : 'bg-blue-50 border-blue-200'
               }`}
             >
+              {/* Read / unread dot */}
               <div
                 className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${
-                  n.is_read ? 'bg-gray-300' : 'bg-primary-600'
+                  notification.is_read
+                    ? 'bg-gray-300'
+                    : 'bg-blue-600'
                 }`}
               />
 
+              {/* Content */}
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-gray-900 text-sm">
-                  {n.title}
+                <p className="text-sm font-medium text-gray-900">
+                  {notification.title}
                 </p>
 
-                <p className="text-gray-600 text-sm mt-0.5">
-                  {n.message}
+                <p className="mt-1 text-sm text-gray-600">
+                  {notification.message}
                 </p>
 
-                <p className="text-gray-400 text-xs mt-1">
-                  {new Date(n.created_at).toLocaleString()}
+                <p className="mt-2 text-xs text-gray-400">
+                  {new Date(notification.created_at).toLocaleString()}
                 </p>
               </div>
 
-              <button className="p-1 text-gray-400 hover:text-red-500 rounded">
+              {/* Delete button */}
+              <button className="p-1 rounded text-gray-400 hover:text-red-500">
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
