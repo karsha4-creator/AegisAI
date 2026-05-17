@@ -4,7 +4,7 @@ import { Bell, Check, Trash2 } from 'lucide-react'
  * Notifications page — full list of in-app events.
  */
 
-interface Notification {
+interface AppNotification {
   id: number
   notification_type: string
   title: string
@@ -13,7 +13,7 @@ interface Notification {
   created_at: string
 }
 
-const DUMMY_NOTIFICATIONS: Notification[] = [
+const DUMMY_NOTIFICATIONS: AppNotification[] = []
   {
     id: 1,
     notification_type: 'system_classified',
@@ -81,12 +81,12 @@ export default function Notifications() {
               className={`bg-white rounded-xl border p-4 flex items-start gap-4 ${
                 n.is_read
                   ? 'border-gray-200'
-                  : 'border-primary-200 bg-primary-50'
+                  : 'border-blue-200 bg-blue-50'
               }`}
             >
               <div
                 className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${
-                  n.is_read ? 'bg-gray-300' : 'bg-primary-600'
+                  n.is_read ? 'bg-gray-300' : 'bg-blue-600'
                 }`}
               />
 
